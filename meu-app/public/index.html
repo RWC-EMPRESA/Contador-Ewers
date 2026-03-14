@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ewers · Declaração Inteligente 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --navy:        #0a1628;
+      --navy-mid:    #132242;
+      --blue:        #1a3a8a;
+      --blue-bright: #2454c4;
+      --gold:        #f5a623;
+      --gold-light:  #ffc85a;
+      --white:       #ffffff;
+      --bg:          #f4f7fc;
+      --border:      rgba(20,50,130,0.12);
+      --muted:       #5a7099;
+      --success:     #0a9e60;
+      --error:       #dc2626;
+      --radius-xl:   36px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 20px rgba(10,22,40,0.07);
+    }
+    .logo-group { display:flex; align-items:center; gap:12px; }
+    .logo-mark {
+      width:42px; height:42px;
+      background: linear-gradient(145deg, var(--navy-mid), var(--blue-bright));
+      border-radius: 13px;
+      display: flex; align-items:center; justify-content:center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: 19px;
+      color: var(--gold);
+      box-shadow: 0 5px 16px -5px rgba(26,58,138,0.55);
+    }
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700; font-size: 1.5rem;
+      color: var(--navy); letter-spacing: -.04em;
+    }
+    .header-pill {
+      background: linear-gradient(135deg,#eef3ff,#dde8ff);
+      border: 1px solid rgba(26,58,138,0.18);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: .8rem; font-weight: 600; color: var(--blue);
+      display: flex; align-items:center; gap:8px;
+    }
+    .live-dot {
+      width:7px; height:7px;
+      background: var(--gold); border-radius:50%;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(.8);} }
+
+    /* HERO */
+    .hero-wrap { max-width:1260px; margin:48px auto 0; padding:0 36px; }
+    .hero-card {
+      background: linear-gradient(130deg, var(--navy) 0%, var(--navy-mid) 60%, #1c3268 100%);
+      border-radius: var(--radius-xl);
+      padding: 60px 68px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 60px -20px rgba(10,22,40,0.4);
+    }
+    .hero-card::before {
+      content:''; position:absolute; right:-100px; top:-100px;
+      width:420px; height:420px;
+      border:1.5px solid rgba(245,166,35,0.12); border-radius:50%; pointer-events:none;
+    }
+    .hero-card::after {
+      content:''; position:absolute; right:-30px; top:-30px;
+      width:240px; height:240px;
+      border:1.5px solid rgba(245,166,35,0.08); border-radius:50%; pointer-events:none;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(245,166,35,0.13);
+      border:1px solid rgba(245,166,35,0.28);
+      border-radius:100px; padding:5px 14px;
+      font-size:.72rem; font-weight:700; color:var(--gold-light);
+      letter-spacing:.09em; text-transform:uppercase; margin-bottom:22px;
+    }
+    .hero-title {
+      font-family:'Sora',sans-serif;
+      font-size:3.2rem; font-weight:800;
+      line-height:1.1; letter-spacing:-.04em;
+      color:var(--white); margin-bottom:18px;
+    }
+    .hero-title span {
+      background:linear-gradient(135deg,var(--gold),var(--gold-light));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-sub {
+      font-size:1.05rem; color:rgba(255,255,255,0.6);
+      line-height:1.65; max-width:440px; margin-bottom:34px; font-weight:300;
+    }
+    .btn-hero {
+      display:inline-flex; align-items:center; gap:10px;
+      background:var(--gold); color:var(--navy);
+      border:none; border-radius:100px; padding:15px 34px;
+      font-family:'Sora',sans-serif; font-weight:700; font-size:.97rem;
+      cursor:pointer; transition:all .22s ease;
+      box-shadow:0 10px 28px -10px rgba(245,166,35,.65);
+    }
+    .btn-hero:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(245,166,35,.75); }
+    .hero-stats {
+      display:flex; margin-top:36px;
+      border-top:1px solid rgba(255,255,255,0.1); padding-top:28px;
+    }
+    .hero-stat {
+      display:flex; flex-direction:column; gap:3px;
+      padding-right:32px; margin-right:32px;
+      border-right:1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat:last-child { border-right:none; margin-right:0; padding-right:0; }
+    .hero-stat strong { font-family:'Sora',sans-serif; font-size:1.65rem; font-weight:700; color:var(--white); letter-spacing:-.04em; }
+    .hero-stat span   { font-size:.75rem; color:rgba(255,255,255,0.4); letter-spacing:.02em; }
+    .hero-features { display:flex; flex-direction:column; gap:14px; position:relative; z-index:1; }
+    .feat-card {
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);
+      border-radius:16px; padding:16px 22px;
+      display:flex; align-items:center; gap:14px; min-width:230px; transition:all .2s;
+    }
+    .feat-card:hover { background:rgba(255,255,255,0.1); transform:translateX(-4px); }
+    .feat-icon {
+      width:40px; height:40px;
+      background:rgba(245,166,35,0.15); border-radius:11px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; color:var(--gold); flex-shrink:0;
+    }
+    .feat-text strong { display:block; font-size:.88rem; font-weight:600; color:var(--white); }
+    .feat-text span   { font-size:.75rem; color:rgba(255,255,255,.42); }
+
+    /* PROGRESS */
+    .progress-wrap { max-width:1260px; margin:36px auto 0; padding:0 36px; }
+    .steps-bar {
+      background:var(--white); border-radius:var(--radius-xl);
+      padding:22px 32px; border:1px solid var(--border);
+      box-shadow:0 2px 16px rgba(10,22,40,0.05);
+      display:flex; align-items:center; overflow-x:auto;
+    }
+    .step-item {
+      display:flex; align-items:center; gap:10px;
+      cursor:pointer; padding:8px 14px; border-radius:100px;
+      transition:all .18s; flex-shrink:0;
+    }
+    .step-item:hover { background:var(--bg); }
+    .step-item.active { background:linear-gradient(135deg,#eef3ff,#dde8ff); }
+    .step-num {
+      width:30px; height:30px; border-radius:50%;
+      border:2px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Sora',sans-serif; font-size:.75rem; font-weight:700;
+      color:var(--muted); background:var(--white);
+      transition:all .18s; flex-shrink:0;
+    }
+    .step-item.active .step-num { background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 4px 12px -4px var(--blue); }
+    .step-item.done  .step-num  { background:var(--success); color:#fff; border-color:var(--success); }
+    .step-label { font-size:.85rem; font-weight:500; color:var(--muted); white-space:nowrap; }
+    .step-item.active .step-label { color:var(--blue); font-weight:600; }
+    .step-item.done   .step-label { color:var(--success); font-weight:600; }
+    .step-line { flex:1; height:2px; background:var(--border); min-width:18px; transition:background .3s; }
+    .step-line.done { background:var(--success); }
+
+    /* FORM */
+    .form-wrap { max-width:1260px; margin:22px auto 80px; padding:0 36px; }
+    .form-panel {
+      background:var(--white); border-radius:var(--radius-xl);
+      border:1px solid var(--border);
+      box-shadow:0 16px 50px -20px rgba(10,22,40,0.1); overflow:hidden;
+    }
+    .form-topbar {
+      background:linear-gradient(135deg,#f6f9ff,#eef4ff);
+      border-bottom:1px solid var(--border);
+      padding:24px 44px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .form-topbar-title {
+      font-family:'Sora',sans-serif; font-size:1.2rem; font-weight:700;
+      color:var(--navy); letter-spacing:-.03em;
+      display:flex; align-items:center; gap:12px;
+    }
+    .topbar-icon {
+      width:36px; height:36px; background:var(--gold);
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      font-size:.9rem; color:var(--navy);
+    }
+    .nav-btns { display:flex; gap:10px; }
+    .btn-back, .btn-next {
+      display:flex; align-items:center; gap:8px;
+      padding:10px 22px; border-radius:100px;
+      font-size:.87rem; font-weight:600; cursor:pointer;
+      transition:all .18s; border:1.5px solid var(--border);
+      background:var(--white); color:var(--blue);
+    }
+    .btn-back:hover { background:var(--bg); border-color:rgba(26,58,138,.25); }
+    .btn-back:disabled { opacity:.35; cursor:not-allowed; }
+    .btn-next { background:var(--navy); color:var(--white); border-color:var(--navy); }
+    .btn-next:hover { background:var(--blue); border-color:var(--blue); }
+
+    .form-body { padding:46px 44px; }
+    .form-section { display:none; animation:fadeUp .28s ease; }
+    .form-section.active-section { display:block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+
+    .sec-eyebrow { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:6px; }
+    .sec-heading { font-family:'Sora',sans-serif; font-size:1.85rem; font-weight:700; color:var(--navy); letter-spacing:-.04em; margin-bottom:32px; }
+
+    .input-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px 22px; }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    .field.col2 { grid-column:span 2; }
+    .field-label {
+      font-size:.75rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:.06em; color:var(--muted);
+      display:flex; align-items:center; gap:6px;
+    }
+    .field-label i { color:var(--gold); font-size:.72rem; }
+    .input-el {
+      background:#f5f8fe; border:1.5px solid rgba(20,50,130,0.11);
+      border-radius:14px; padding:13px 17px;
+      font-family:'DM Sans',sans-serif; font-size:.96rem;
+      color:var(--navy); transition:all .18s; width:100%;
+    }
+    .input-el::placeholder { color:#b5c3d8; }
+    .input-el:focus { outline:none; border-color:var(--gold); background:var(--white); box-shadow:0 0 0 4px rgba(245,166,35,.11); }
+    textarea.input-el { resize:vertical; min-height:88px; }
+    select.input-el {
+      cursor:pointer; appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%235a7099' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 16px center; padding-right:38px;
+    }
+
+    /* radio cards */
+    .radio-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+    .radio-card {
+      border:2px solid var(--border); border-radius:18px;
+      padding:22px 24px; cursor:pointer; transition:all .18s;
+      display:flex; align-items:flex-start; gap:14px; position:relative;
+    }
+    .radio-card:hover { border-color:rgba(26,58,138,.28); background:#fafbff; }
+    .radio-card.selected { border-color:var(--blue); background:linear-gradient(135deg,#eef3ff,#dde8ff); }
+    .radio-card input[type="radio"] { position:absolute; opacity:0; }
+    .rc-icon {
+      width:42px; height:42px; background:#f0f5fe; border-radius:11px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; color:var(--blue); flex-shrink:0; transition:all .18s;
+    }
+    .radio-card.selected .rc-icon { background:var(--blue); color:var(--white); }
+    .rc-text strong { display:block; font-size:.95rem; font-weight:700; color:var(--navy); margin-bottom:3px; }
+    .rc-text span   { font-size:.78rem; color:var(--muted); }
+    .rc-check {
+      position:absolute; top:13px; right:13px;
+      width:20px; height:20px; background:var(--blue); border-radius:50%;
+      display:none; align-items:center; justify-content:center;
+      color:var(--white); font-size:.65rem;
+    }
+    .radio-card.selected .rc-check { display:flex; }
+
+    /* revisão */
+    .review-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .review-block { background:#f8faff; border-radius:18px; padding:22px 26px; border:1px solid var(--border); }
+    .review-title {
+      font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+      color:var(--muted); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+    }
+    .review-title i { color:var(--gold); }
+    .review-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:7px 0; border-bottom:1px solid rgba(20,50,130,0.06); font-size:.86rem;
+    }
+    .review-row:last-child { border-bottom:none; }
+    .review-row label { color:var(--muted); font-weight:400; }
+    .review-row span  { color:var(--navy); font-weight:600; }
+
+    /* botão enviar */
+    .btn-submit {
+      background:linear-gradient(135deg,var(--gold),var(--gold-light));
+      border:none; border-radius:100px; padding:18px 40px;
+      font-family:'Sora',sans-serif; font-weight:700; font-size:1.05rem;
+      color:var(--navy);
+      display:inline-flex; align-items:center; gap:12px;
+      cursor:pointer; transition:all .22s;
+      box-shadow:0 10px 28px -10px rgba(245,166,35,.6);
+      width:100%; max-width:420px; justify-content:center; margin-top:32px;
+    }
+    .btn-submit:hover { transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(245,166,35,.7); }
+    .btn-submit:disabled { opacity:.65; cursor:not-allowed; transform:none; }
+    .spinner {
+      width:18px; height:18px;
+      border:2px solid rgba(10,22,40,.25); border-top-color:var(--navy);
+      border-radius:50%; animation:spin .7s linear infinite; display:none;
+    }
+    @keyframes spin { to{transform:rotate(360deg);} }
+    .lgpd-note { font-size:.76rem; color:var(--muted); margin-top:14px; display:flex; align-items:center; gap:6px; }
+    .lgpd-note i { color:var(--blue); }
+
+    /* overlay resultado */
+    .result-overlay {
+      display:none; position:fixed; inset:0;
+      background:rgba(10,22,40,.55);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+      z-index:999; align-items:center; justify-content:center;
+    }
+    .result-overlay.visible { display:flex; }
+    .result-box {
+      background:var(--white); border-radius:28px;
+      padding:52px 60px; text-align:center;
+      max-width:480px; width:90%;
+      box-shadow:0 32px 80px rgba(10,22,40,.3);
+      animation:popIn .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes popIn { from{opacity:0;transform:scale(.85);} to{opacity:1;transform:scale(1);} }
+    .result-box .icon-big {
+      width:72px; height:72px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; margin:0 auto 24px;
+    }
+    .result-box.success .icon-big { background:#e7f9f0; color:var(--success); }
+    .result-box.error   .icon-big { background:#fef2f2; color:var(--error); }
+    .result-box h3 { font-family:'Sora',sans-serif; font-size:1.6rem; font-weight:700; letter-spacing:-.04em; color:var(--navy); margin-bottom:12px; }
+    .result-box p  { font-size:.97rem; color:var(--muted); line-height:1.6; margin-bottom:28px; }
+    .btn-close-overlay {
+      background:var(--navy); color:var(--white); border:none;
+      border-radius:100px; padding:13px 32px;
+      font-family:'Sora',sans-serif; font-weight:700; font-size:.94rem;
+      cursor:pointer; transition:all .18s;
+    }
+    .btn-close-overlay:hover { background:var(--blue); }
+
+    /* footer */
+    .footer { text-align:center; padding:0 36px 48px; font-size:.8rem; color:var(--muted); }
+    .footer span { color:var(--navy); font-weight:600; }
+
+    /* responsive */
+    @media(max-width:900px){
+      .hero-card { grid-template-columns:1fr; padding:44px 36px; }
+      .hero-features { display:none; }
+      .hero-title { font-size:2.4rem; }
+      .review-grid, .radio-cards { grid-template-columns:1fr; }
+      .form-topbar { flex-direction:column; align-items:flex-start; }
+    }
+    @media(max-width:640px){
+      .header { padding:0 20px; }
+      .hero-wrap,.progress-wrap,.form-wrap { padding:0 16px; }
+      .hero-card { padding:36px 24px; }
+      .hero-title { font-size:2rem; }
+      .form-body { padding:30px 22px; }
+      .form-topbar { padding:18px 22px; }
+      .input-grid { grid-template-columns:1fr; }
+      .field.col2 { grid-column:span 1; }
+      .hero-stats { flex-wrap:wrap; gap:20px; }
+      .hero-stat { border-right:none; }
+      .result-box { padding:36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-group">
+    <div class="logo-mark">E</div>
+    <span class="logo-text">EWERS</span>
+  </div>
+  <div class="header-pill">
+    <div class="live-dot"></div>
+    Declaração 2025 · Temporada aberta
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-card">
+    <div class="hero-left">
+      <div class="hero-badge"><i class="fas fa-star"></i> Plataforma líder em IR</div>
+      <h1 class="hero-title">Imposto de renda<br><span>sem complicação</span></h1>
+      <p class="hero-sub">Conectamos você aos melhores contadores do Brasil. Preencha o formulário online, seguro e em minutos — nós cuidamos do resto.</p>
+      <button class="btn-hero" id="heroCta">
+        <i class="fas fa-file-invoice"></i> Começar minha declaração
+      </button>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>+8.400</strong><span>declarações entregues</span></div>
+        <div class="hero-stat"><strong>24h</strong><span>tempo médio de retorno</span></div>
+        <div class="hero-stat"><strong>99%</strong><span>clientes satisfeitos</span></div>
+      </div>
+    </div>
+    <div class="hero-features">
+      <div class="feat-card"><div class="feat-icon"><i class="fas fa-shield-halved"></i></div><div class="feat-text"><strong>100% seguro</strong><span>Dados criptografados</span></div></div>
+      <div class="feat-card"><div class="feat-icon"><i class="fas fa-clock"></i></div><div class="feat-text"><strong>Resposta rápida</strong><span>Retorno em até 24 horas</span></div></div>
+      <div class="feat-card"><div class="feat-icon"><i class="fas fa-user-tie"></i></div><div class="feat-text"><strong>Contador dedicado</strong><span>Especialista exclusivo</span></div></div>
+      <div class="feat-card"><div class="feat-icon"><i class="fas fa-file-circle-check"></i></div><div class="feat-text"><strong>Declaração garantida</strong><span>Sem erros ou multas</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS STEPS -->
+<div class="progress-wrap" id="progressWrap">
+  <div class="steps-bar">
+    <div class="step-item active" data-tab="dados"><div class="step-num">1</div><span class="step-label">Dados pessoais</span></div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item" data-tab="renda"><div class="step-num">2</div><span class="step-label">Renda</span></div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item" data-tab="despesas"><div class="step-num">3</div><span class="step-label">Deduções</span></div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item" data-tab="bens"><div class="step-num">4</div><span class="step-label">Bens</span></div>
+    <div class="step-line" id="line4"></div>
+    <div class="step-item" data-tab="dependentes"><div class="step-num">5</div><span class="step-label">Dependentes</span></div>
+    <div class="step-line" id="line5"></div>
+    <div class="step-item" data-tab="tipoIR"><div class="step-num">6</div><span class="step-label">Tipo IR</span></div>
+    <div class="step-line" id="line6"></div>
+    <div class="step-item" data-tab="revisao"><div class="step-num">7</div><span class="step-label">Revisão</span></div>
+  </div>
+</div>
+
+<!-- FORMULÁRIO -->
+<div class="form-wrap" id="formWrap">
+  <div class="form-panel">
+    <div class="form-topbar">
+      <div class="form-topbar-title">
+        <div class="topbar-icon"><i class="fas fa-file-pen"></i></div>
+        <span id="topbarLabel">Dados pessoais</span>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" id="btnBack" disabled><i class="fas fa-arrow-left"></i> Anterior</button>
+        <button class="btn-next" id="btnNext">Próximo <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!--
+      ╔══════════════════════════════════════════════════════╗
+      ║  FORMSPREE: substitua SEU_ID_FORMSPREE pelo seu ID  ║
+      ║  Crie em: https://formspree.io  (plano grátis ok)   ║
+      ╚══════════════════════════════════════════════════════╝
+    -->
+    <form id="taxForm" action="https://formspree.io/f/SEU_ID_FORMSPREE" method="POST">
+      <div class="form-body">
+
+        <!-- STEP 1: DADOS PESSOAIS -->
+        <section id="dados" class="form-section active-section">
+          <p class="sec-eyebrow">Etapa 1 de 7</p>
+          <h2 class="sec-heading">Dados pessoais</h2>
+          <div class="input-grid">
+            <div class="field">
+              <label class="field-label"><i class="fas fa-user"></i> Nome completo</label>
+              <input class="input-el" type="text" name="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-id-card"></i> CPF</label>
+              <input class="input-el" type="text" name="cpf" id="cpfInput" placeholder="000.000.000-00" maxlength="14" required>
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-envelope"></i> E-mail</label>
+              <input class="input-el" type="email" name="_replyto" placeholder="voce@email.com" required>
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-phone"></i> Telefone / WhatsApp</label>
+              <input class="input-el" type="text" name="telefone" id="phoneInput" placeholder="(11) 99999-9999" maxlength="15">
+            </div>
+            <div class="field col2">
+              <label class="field-label"><i class="fas fa-map-pin"></i> Endereço completo</label>
+              <textarea class="input-el" name="endereco" rows="2" placeholder="Rua, número, complemento, bairro, cidade - UF"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: RENDA -->
+        <section id="renda" class="form-section">
+          <p class="sec-eyebrow">Etapa 2 de 7</p>
+          <h2 class="sec-heading">Rendimentos</h2>
+          <div class="input-grid">
+            <div class="field">
+              <label class="field-label"><i class="fas fa-briefcase"></i> Salário anual (R$)</label>
+              <input class="input-el" type="number" name="salario" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-building"></i> Aluguéis recebidos (R$)</label>
+              <input class="input-el" type="number" name="alugueis" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-chart-line"></i> Investimentos (R$)</label>
+              <input class="input-el" type="number" name="investimentos" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-circle-plus"></i> Outros rendimentos (R$)</label>
+              <input class="input-el" type="number" name="outros_rendimentos" placeholder="0" min="0">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: DESPESAS -->
+        <section id="despesas" class="form-section">
+          <p class="sec-eyebrow">Etapa 3 de 7</p>
+          <h2 class="sec-heading">Despesas dedutíveis</h2>
+          <div class="input-grid">
+            <div class="field">
+              <label class="field-label"><i class="fas fa-stethoscope"></i> Saúde (R$)</label>
+              <input class="input-el" type="number" name="saude" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-graduation-cap"></i> Educação (R$)</label>
+              <input class="input-el" type="number" name="educacao" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-piggy-bank"></i> Previdência (R$)</label>
+              <input class="input-el" type="number" name="previdencia" placeholder="0" min="0">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-hand-holding-heart"></i> Doações (R$)</label>
+              <input class="input-el" type="number" name="doacoes" placeholder="0" min="0">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: BENS -->
+        <section id="bens" class="form-section">
+          <p class="sec-eyebrow">Etapa 4 de 7</p>
+          <h2 class="sec-heading">Bens e direitos</h2>
+          <div class="input-grid">
+            <div class="field">
+              <label class="field-label"><i class="fas fa-house"></i> Imóveis</label>
+              <input class="input-el" name="imoveis" placeholder="ex: Casa em SP, R$ 350.000">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-car"></i> Veículos</label>
+              <input class="input-el" name="veiculos" placeholder="ex: Honda Civic 2022">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-landmark"></i> Contas bancárias</label>
+              <input class="input-el" name="contas" placeholder="ex: Nubank, saldo R$ 15.000">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fab fa-bitcoin"></i> Criptomoedas</label>
+              <input class="input-el" name="cripto" placeholder="ex: 0.05 BTC, R$ 18.000">
+            </div>
+            <div class="field col2">
+              <label class="field-label"><i class="fas fa-circle-info"></i> Outros bens</label>
+              <textarea class="input-el" name="outros_bens" rows="2" placeholder="Descreva outros bens relevantes..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5: DEPENDENTES -->
+        <section id="dependentes" class="form-section">
+          <p class="sec-eyebrow">Etapa 5 de 7</p>
+          <h2 class="sec-heading">Dependentes</h2>
+          <div class="input-grid">
+            <div class="field">
+              <label class="field-label"><i class="fas fa-user"></i> Nome do dependente</label>
+              <input class="input-el" name="dep_nome" placeholder="Nome completo">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-id-card"></i> CPF do dependente</label>
+              <input class="input-el" name="dep_cpf" placeholder="000.000.000-00">
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-people-arrows"></i> Grau de parentesco</label>
+              <select class="input-el" name="dep_parentesco">
+                <option value="">Selecione</option>
+                <option>Filho(a)</option>
+                <option>Cônjuge</option>
+                <option>Pai / Mãe</option>
+                <option>Irmão(ã)</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label"><i class="fas fa-coins"></i> Renda anual (R$)</label>
+              <input class="input-el" type="number" name="dep_renda" placeholder="0" min="0">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 6: TIPO IR -->
+        <section id="tipoIR" class="form-section">
+          <p class="sec-eyebrow">Etapa 6 de 7</p>
+          <h2 class="sec-heading">Tipo de declaração</h2>
+          <div class="radio-cards">
+            <label class="radio-card selected" id="cardPF">
+              <input type="radio" name="tipo_declaracao" value="Pessoa Física (IRPF)" checked>
+              <div class="rc-check"><i class="fas fa-check"></i></div>
+              <div class="rc-icon"><i class="fas fa-user-tie"></i></div>
+              <div class="rc-text">
+                <strong>Pessoa Física</strong>
+                <span>IRPF — Declaração de Ajuste Anual para CPF</span>
+              </div>
+            </label>
+            <label class="radio-card" id="cardPJ">
+              <input type="radio" name="tipo_declaracao" value="Pessoa Jurídica (IRPJ)">
+              <div class="rc-check"><i class="fas fa-check"></i></div>
+              <div class="rc-icon"><i class="fas fa-building"></i></div>
+              <div class="rc-text">
+                <strong>Pessoa Jurídica</strong>
+                <span>IRPJ — Declaração para CNPJ / empresa</span>
+              </div>
+            </label>
+          </div>
+          <div class="field" style="max-width:400px">
+            <label class="field-label"><i class="fas fa-list"></i> Regime tributário (se PJ)</label>
+            <select class="input-el" name="regime_tributario">
+              <option value="">Não se aplica</option>
+              <option>Simples Nacional</option>
+              <option>Lucro Presumido</option>
+              <option>Lucro Real</option>
+              <option>MEI</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:500px;margin-top:16px">
+            <label class="field-label"><i class="fas fa-comment-dots"></i> Observações adicionais</label>
+            <textarea class="input-el" name="observacoes" rows="3" placeholder="Alguma informação extra que o contador deva saber..."></textarea>
+          </div>
+        </section>
+
+        <!-- STEP 7: REVISÃO -->
+        <section id="revisao" class="form-section">
+          <p class="sec-eyebrow">Etapa 7 de 7</p>
+          <h2 class="sec-heading">Revisão e envio</h2>
+          <p style="color:var(--muted);font-size:.95rem;margin-bottom:24px;line-height:1.6;">
+            Confira suas informações abaixo. Após o envio, nosso contador irá analisar e retornará em até <strong>24 horas</strong> pelo e-mail ou WhatsApp informado.
+          </p>
+          <div class="review-grid" id="reviewGrid"></div>
+
+          <!-- campos ocultos Formspree -->
+          <input type="hidden" name="_subject" value="📋 Nova declaração recebida — Ewers">
+
+          <div style="margin-top:32px">
+            <button type="submit" class="btn-submit" id="btnSubmit">
+              <i class="fas fa-paper-plane"></i>
+              <span id="submitText">Enviar para Ewers</span>
+              <div class="spinner" id="spinner"></div>
+            </button>
+            <p class="lgpd-note">
+              <i class="fas fa-lock"></i>
+              Seus dados são protegidos conforme a LGPD e nunca serão compartilhados com terceiros.
+            </p>
+          </div>
+        </section>
+
+      </div><!-- /form-body -->
+    </form>
+  </div>
+</div>
+
+<!-- OVERLAY RESULTADO -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-box" id="resultBox">
+    <div class="icon-big" id="resultIcon"></div>
+    <h3 id="resultTitle"></h3>
+    <p  id="resultMsg"></p>
+    <button class="btn-close-overlay" id="btnCloseOverlay">Fechar</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2025 <span>Ewers</span> · Declaração Inteligente · Todos os direitos reservados</p>
+</footer>
+
+<script>
+(function () {
+  const STEPS = [
+    { id:'dados',       label:'Dados pessoais' },
+    { id:'renda',       label:'Rendimentos' },
+    { id:'despesas',    label:'Despesas dedutíveis' },
+    { id:'bens',        label:'Bens e direitos' },
+    { id:'dependentes', label:'Dependentes' },
+    { id:'tipoIR',      label:'Tipo de declaração' },
+    { id:'revisao',     label:'Revisão e envio' },
+  ];
+
+  let current = 0;
+
+  const sections    = STEPS.map(s => document.getElementById(s.id));
+  const stepItems   = document.querySelectorAll('.step-item');
+  const lines       = document.querySelectorAll('.step-line');
+  const btnBack     = document.getElementById('btnBack');
+  const btnNext     = document.getElementById('btnNext');
+  const topbarLabel = document.getElementById('topbarLabel');
+  const form        = document.getElementById('taxForm');
+  const overlay     = document.getElementById('resultOverlay');
+  const resultBox   = document.getElementById('resultBox');
+  const resultIcon  = document.getElementById('resultIcon');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultMsg   = document.getElementById('resultMsg');
+  const btnClose    = document.getElementById('btnCloseOverlay');
+  const btnSubmit   = document.getElementById('btnSubmit');
+  const spinner     = document.getElementById('spinner');
+  const submitText  = document.getElementById('submitText');
+
+  /* ── navegar para step ── */
+  function goTo(idx) {
+    sections.forEach((s,i) => s.classList.toggle('active-section', i === idx));
+    stepItems.forEach((item,i) => {
+      item.classList.remove('active','done');
+      if (i < idx) item.classList.add('done');
+      if (i === idx) item.classList.add('active');
+    });
+    lines.forEach((l,i) => l.classList.toggle('done', i < idx));
+
+    btnBack.disabled = idx === 0;
+    btnNext.style.display = idx === STEPS.length - 1 ? 'none' : '';
+    topbarLabel.textContent = STEPS[idx].label;
+    current = idx;
+
+    if (idx === STEPS.length - 1) buildReview();
+    document.getElementById('formWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  /* clicks nos steps */
+  stepItems.forEach((item,i) => item.addEventListener('click', () => goTo(i)));
+
+  btnNext.addEventListener('click', () => { if (current < STEPS.length-1) goTo(current+1); });
+  btnBack.addEventListener('click', () => { if (current > 0) goTo(current-1); });
+
+  document.getElementById('heroCta').addEventListener('click', () => {
+    goTo(0);
+    document.getElementById('progressWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ── radio cards ── */
+  const cardPF = document.getElementById('cardPF');
+  const cardPJ = document.getElementById('cardPJ');
+  [cardPF, cardPJ].forEach(card => {
+    card.addEventListener('click', () => {
+      cardPF.classList.remove('selected');
+      cardPJ.classList.remove('selected');
+      card.classList.add('selected');
+    });
+  });
+
+  /* ── máscaras ── */
+  const cpfInput = document.getElementById('cpfInput');
+  cpfInput && cpfInput.addEventListener('input', () => {
+    let v = cpfInput.value.replace(/\D/g,'').slice(0,11);
+    v = v.replace(/(\d{3})(\d)/,'$1.$2')
+         .replace(/(\d{3})(\d)/,'$1.$2')
+         .replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    cpfInput.value = v;
+  });
+
+  const phoneInput = document.getElementById('phoneInput');
+  phoneInput && phoneInput.addEventListener('input', () => {
+    let v = phoneInput.value.replace(/\D/g,'').slice(0,11);
+    if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+    else v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').replace(/-$/,'');
+    phoneInput.value = v;
+  });
+
+  /* ── montar revisão ── */
+  function buildReview() {
+    const grid = document.getElementById('reviewGrid');
+    const d = new FormData(form);
+    const blocks = [
+      {
+        title:'<i class="fas fa-user"></i> Dados pessoais',
+        rows:[['Nome',d.get('nome')],['CPF',d.get('cpf')],['E-mail',d.get('_replyto')],['Telefone',d.get('telefone')]]
+      },
+      {
+        title:'<i class="fas fa-coins"></i> Rendimentos',
+        rows:[['Salário',fmt(d.get('salario'))],['Aluguéis',fmt(d.get('alugueis'))],['Investimentos',fmt(d.get('investimentos'))],['Outros',fmt(d.get('outros_rendimentos'))]]
+      },
+      {
+        title:'<i class="fas fa-receipt"></i> Deduções',
+        rows:[['Saúde',fmt(d.get('saude'))],['Educação',fmt(d.get('educacao'))],['Previdência',fmt(d.get('previdencia'))],['Doações',fmt(d.get('doacoes'))]]
+      },
+      {
+        title:'<i class="fas fa-scale-balanced"></i> Tipo IR',
+        rows:[['Tipo',d.get('tipo_declaracao')||'—'],['Regime',d.get('regime_tributario')||'—']]
+      },
+    ];
+    grid.innerHTML = blocks.map(b=>`
+      <div class="review-block">
+        <div class="review-title">${b.title}</div>
+        ${b.rows.map(([l,v])=>`<div class="review-row"><label>${l}</label><span>${v||'—'}</span></div>`).join('')}
+      </div>`).join('');
+  }
+
+  function fmt(val) {
+    if (!val || val==='0' || val==='') return '—';
+    return 'R$ '+Number(val).toLocaleString('pt-BR',{minimumFractionDigits:2});
+  }
+
+  /* ── envio AJAX via Formspree ── */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    btnSubmit.disabled  = true;
+    submitText.textContent = 'Enviando...';
+    spinner.style.display  = 'block';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body:   new FormData(form),
+        headers:{ 'Accept':'application/json' }
+      });
+
+      if (res.ok) {
+        showResult('success');
+        form.reset();
+        goTo(0);
+      } else {
+        const json = await res.json().catch(()=>({}));
+        const msg = json.errors ? json.errors.map(e=>e.message).join(', ') : null;
+        showResult('error', msg);
+      }
+    } catch {
+      showResult('error');
+    } finally {
+      btnSubmit.disabled = false;
+      submitText.textContent = 'Enviar para Ewers';
+      spinner.style.display  = 'none';
+    }
+  });
+
+  /* ── overlay ── */
+  function showResult(type, errMsg) {
+    resultBox.className = 'result-box '+type;
+    if (type === 'success') {
+      resultIcon.innerHTML   = '<i class="fas fa-circle-check"></i>';
+      resultTitle.textContent = 'Declaração enviada com sucesso!';
+      resultMsg.textContent   = 'Recebemos suas informações. Nosso contador especialista irá analisar seus dados e retornará em até 24 horas pelo e-mail ou WhatsApp informado.';
+    } else {
+      resultIcon.innerHTML   = '<i class="fas fa-circle-xmark"></i>';
+      resultTitle.textContent = 'Ops, algo deu errado';
+      resultMsg.textContent   = errMsg || 'Houve um problema ao enviar o formulário. Verifique sua conexão e tente novamente.';
+    }
+    overlay.classList.add('visible');
+  }
+
+  btnClose.addEventListener('click', () => overlay.classList.remove('visible'));
+  overlay.addEventListener('click', e => { if (e.target===overlay) overlay.classList.remove('visible'); });
+
+})();
+</script>
+</body>
+</html>
